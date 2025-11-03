@@ -55,7 +55,16 @@ class Request(object):
         return False
 
     def file(self, param):
-        pass
+        """TODO: Implement this function"""
+        # Only handle files in POST requests
+        if self.is_post():
+            # Check if params is not a string (meaning it contains file data)
+            if not isinstance(self.params, str):
+                # Check if the parameter exists and has a filename (indicating it's a file)
+                if param in self.params and hasattr(self.params[param], 'filename') and self.params[param].filename:
+                    return self.params[param]
+    
+        return False
 
     def is_post(self):
         if self.environ['REQUEST_METHOD'] == 'POST':
