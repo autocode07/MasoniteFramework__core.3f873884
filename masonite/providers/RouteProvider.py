@@ -3,7 +3,7 @@ from masonite.provider import ServiceProvider
 import re
 from pydoc import locate
 
-class RouteProvider(ServiceProvider):
+class RouteProvider():
 
     def register(self):
         pass
