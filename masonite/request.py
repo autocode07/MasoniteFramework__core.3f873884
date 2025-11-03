@@ -10,7 +10,7 @@ from http import cookies
 import tldextract
 from masonite.auth.Sign import Sign
 
-class Request(object):
+class Request():
     ''' Handles many different aspects of a single request.
         This is the object passed through to the controllers
         as a request paramter
