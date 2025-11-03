@@ -68,13 +68,6 @@ class Request(object):
         self.encryption_key = key
         return self
 
-    def all(self):
-        ''' Returns all the params '''
-        if isinstance(self.params, str):
-            return parse_qs(self.params)
-        
-        return self.params
-
     def load_app(self, app):
         self.container = app
         return self
@@ -112,17 +105,6 @@ class Request(object):
         if parameter in self.url_params:
             return self.url_params[parameter]
         return False
-
-    def cookie(self, key, value, encrypt = True):
-        ''' Sets a cookie in the browser '''
-        if encrypt:
-            value = Sign(self.encryption_key).sign(value)
-        else:
-            value = value
-            
-        self.cookies.append(('Set-Cookie', '{0}={1}; HttpOnly'.format(key, value)))
-        self.append_cookie(key, value)
-        return self
 
     def get_cookies(self):
         ''' Retrieve all cookies from the browser '''
@@ -219,11 +201,3 @@ class Request(object):
             return True
         
         return False
-
-    def send(self, params):
-        ''' With '''
-        self.set_params(params)
-        return self
-    
-    def helper(self):
-        return self
