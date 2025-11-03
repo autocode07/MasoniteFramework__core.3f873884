@@ -91,11 +91,12 @@ class Request(object):
         return self.container
     
     def has(self, param):
-        ''' Check if a param exists '''
-        if param in self.params:
-            return True
-
-        return False
+        """ Check if a param exists """
+        if isinstance(self.params, str):
+            parsed_params = parse_qs(self.params)
+            return param in parsed_params
+        else:
+            return param in self.params
 
     def set_params(self, params):
         ''' Loads the params into the class.
