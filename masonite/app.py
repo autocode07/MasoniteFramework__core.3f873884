@@ -46,10 +46,6 @@ class App():
         ''' Pass the provider list which contains all the dependencies found from the container
             into the parameters.
         '''
-        try:
-            return obj(*provider_list)
-        except TypeError:
-            raise TypeError('Could not resolve the incorrect amount of objects from the container')
 
     def resolve_annotations(self, obj, provider_list):
         ''' Resolves class annotations (type hinted) parameters.
